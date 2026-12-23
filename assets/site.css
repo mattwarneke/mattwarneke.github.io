@@ -1,7 +1,7 @@
 @font-face { font-family: "Varela Round"; src: url(fonts/varela-round.ttf); font-display: swap; }
 
 :root {
-  --ground: #16231c; /* matches the bottom edge of forest.jpg */
+  --ground: #16231c; /* matches the top edge of forest.jpg */
   --panel: #20342a;
   --line: #365243;
   --text: #f4f1e6;
@@ -12,40 +12,41 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--ground); color: var(--text); font: 1.0625rem/1.6 "Varela Round", system-ui, sans-serif; }
+/* The forest fills the bottom of the window, or of the page when that is longer */
+body { min-height: 100vh; margin: 0; background: var(--ground) url(forest.jpg) center bottom / max(100%, 80rem) auto no-repeat; color: var(--text); font: 1.0625rem/1.6 "Varela Round", system-ui, sans-serif; }
 a { color: var(--leaf); }
 :focus-visible { outline: 3px solid var(--leaf); outline-offset: 4px; }
 h1, h2 { font-weight: 400; line-height: 1.2; margin: 0; text-wrap: balance; }
 
-.bar, main, .hello { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
-.bar { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
-.name { color: var(--text); font-size: 1.2rem; text-decoration: none; }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 2rem; padding: 0 max(1.25rem, 50% - 35rem); background: var(--panel); border-bottom: 1px solid var(--line); }
+.name { padding-block: .8rem; color: var(--text); font-size: 1.25rem; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+nav a { padding-block: .9rem .75rem; border-bottom: 3px solid transparent; color: var(--soft); text-decoration: none; }
+nav a:hover { color: var(--text); }
+nav a[aria-current] { border-color: var(--bark); color: var(--text); }
 
-.hero { min-height: max(30rem, 32vw); background: linear-gradient(90deg, #16231ccc, #16231c00 65%), var(--ground) url(forest.jpg) right bottom / max(100%, 88rem) auto no-repeat; }
-.hello { padding-top: 1.5rem; }
-.hello h1 { font-size: clamp(2.3rem, 5.5vw, 3.6rem); }
-.hello p { max-width: 27rem; margin: .75rem 0 0; }
-
-main { padding-block: 1rem 4rem; }
-.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; }
+main { width: min(100% - 2.5rem, 70rem); margin-inline: auto; padding-block: 1.25rem 9rem; }
+/* Narrows on short windows so both games stay in view */
+.home { width: min(100% - 2.5rem, clamp(44rem, (100vh - 25rem) * 3.2, 70rem)); padding-bottom: 2.5rem; }
+.home h1 { font-size: 1.9rem; }
+.intro { margin: .2rem 0 1.25rem; color: var(--soft); }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .game, .panel { border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
-.game { display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
+.game { overflow: hidden; color: var(--text); text-decoration: none; box-shadow: 0 10px 30px #0008; transition: border-color .15s, transform .15s; }
 .game:hover { border-color: var(--leaf); transform: translateY(-3px); }
 .game img { display: block; width: 100%; height: auto; }
-.game > :not(img) { margin-inline: 1.5rem; }
-.game h2 { margin-top: 1.25rem; font-size: 1.45rem; }
-.game p { margin-block: .4rem 1.25rem; color: var(--soft); }
-.game .button { margin-block: auto 1.5rem; }
+.game div { padding: 1rem 1.25rem 1.25rem; }
+.game h2 { font-size: 1.35rem; }
+.game p { margin: .25rem 0 .9rem; color: var(--soft); line-height: 1.45; }
 
 .button { display: inline-block; padding: .55rem 1.6rem; border: 0; border-radius: 10px; background: var(--bark); color: #24140a; font: inherit; cursor: pointer; }
 .button:hover, .game:hover .button { background: #f5a055; }
 .button:disabled { background: var(--panel); color: var(--soft); cursor: default; }
 
-.play { padding-top: 0; }
 .title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-bottom: 1.25rem; }
 .title h1 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
 /* Keep the game's 16:10 shape and fit it in the window. The frame is a shadow so it doesn't change that shape. */
-.stage { position: relative; aspect-ratio: 16 / 10; width: min(100%, max(18rem, (100vh - 11rem) * 1.6)); margin-inline: auto; background: #000; box-shadow: 0 0 0 1px var(--line), 0 0 0 8px var(--panel), 0 0 0 9px var(--line); }
+.stage { position: relative; aspect-ratio: 16 / 10; width: min(100%, max(18rem, (100vh - 12rem) * 1.6)); margin-inline: auto; background: #000; box-shadow: 0 0 0 1px var(--line), 0 0 0 8px var(--panel), 0 0 0 9px var(--line); }
 .stage canvas { display: block; width: 100%; height: 100%; }
 #loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 1rem; text-align: center; background: var(--panel); }
 progress { width: 14rem; accent-color: var(--leaf); }
@@ -53,5 +54,17 @@ progress { width: 14rem; accent-color: var(--leaf); }
 .panel h2 { font-size: 1.3rem; }
 .panel ul { margin: .5rem 0 0; padding-left: 1.2rem; color: var(--soft); }
 
-@media (max-width: 40rem) { .hero { min-height: 32rem; background: var(--ground) url(forest.jpg) right bottom / 72rem auto no-repeat; } }
+@media (max-width: 47rem) {
+  body { background-position: 78% bottom; }
+  main, .home { width: min(100% - 2rem, 70rem); padding-bottom: 7rem; }
+  .bar { padding-inline: 1rem; }
+  .name { padding-bottom: 0; }
+  nav { gap: 0 .9rem; font-size: .875rem; }
+  .games { grid-template-columns: 1fr; gap: 1rem; }
+  .game { display: grid; grid-template-columns: 38% 1fr; }
+  .game img { height: 100%; object-fit: cover; }
+  .game div { padding: .9rem 1rem; }
+  .game h2 { font-size: 1.15rem; }
+  .game p { font-size: .95rem; }
+}
 @media (prefers-reduced-motion: reduce) { .game { transition: none; } }
