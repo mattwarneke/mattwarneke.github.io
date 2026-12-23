@@ -17,7 +17,7 @@
   <main class="play">
     <div class="title">
       <h1>JoJo’s Marvelous Adventure</h1>
-      <button id="fullscreen" type="button" disabled>Fullscreen</button>
+      <button class="button" id="fullscreen" type="button" disabled>Fullscreen</button>
     </div>
     <div class="stage">
       <canvas id="game" width="960" height="600" tabindex="-1"></canvas>
@@ -26,11 +26,13 @@
         <progress id="progress" max="1" value="0" aria-label="Loading game"></progress>
       </div>
     </div>
-    <h2>How to play</h2>
-    <ul>
-      <li>Click to move. JoJo walks in a straight line to where you clicked, so steer her around obstacles.</li>
-      <li>Follow the prompts from Matt to reach Paige.</li>
-    </ul>
+    <section class="panel">
+      <h2>How to play</h2>
+      <ul>
+        <li>Click to move. JoJo walks in a straight line to where you clicked, so steer her around obstacles.</li>
+        <li>Follow the prompts from Matt to reach Paige.</li>
+      </ul>
+    </section>
     <noscript><p>This game needs JavaScript.</p></noscript>
   </main>
 </body>
